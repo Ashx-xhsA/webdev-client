@@ -65,7 +65,7 @@ export default function TOC() {
       </li>
       <li>
         <a
-          href="https://webdev-server-6cb0.onrender.com"
+          href="https://webdev-server-a6-b5zn.onrender.com"
           id="wd-server-root"
           target="_blank"
           rel="noreferrer"
