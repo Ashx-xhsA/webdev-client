@@ -9,12 +9,15 @@ const LABELS = {
   signin: "Signin",
   signup: "Signup",
   profile: "Profile",
+  users: "Users",
 };
 
 export default function AccountNavigation() {
   const { currentUser } = useAccountContext();
   const links = currentUser
-    ? (["profile"] as const)
+    ? currentUser.role === "ADMIN"
+      ? (["profile", "users"] as const)
+      : (["profile"] as const)
     : (["signin", "signup"] as const);
   const pathname = usePathname() ?? "";
   return (
