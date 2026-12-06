@@ -7,7 +7,7 @@ import * as client from "../client";
 import { useAccountContext } from "../AccountContext";
 
 export default function Signup() {
-  const [user, setUser] = useState({ username: "", password: "" });
+  const [user, setUser] = useState({ username: "", password: "", role: "STUDENT" });
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
@@ -40,6 +40,15 @@ export default function Signup() {
         type="password"
         className="wd-password-verify mb-2 w-full rounded border border-neutral-300 px-3 py-2"
       />
+      <select
+        id="wd-signup-role"
+        value={user.role}
+        onChange={(e) => setUser({ ...user, role: e.target.value })}
+        className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
+      >
+        <option value="STUDENT">Student</option>
+        <option value="FACULTY">Faculty</option>
+      </select>
       <button
         type="button"
         onClick={signup}
