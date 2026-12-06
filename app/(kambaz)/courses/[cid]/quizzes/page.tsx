@@ -25,6 +25,7 @@ export default function Quizzes() {
   const { currentUser } = useAccountContext();
   const isFaculty = currentUser?.role === 'FACULTY';
   const [sortBy, setSortBy] = useState<QuizSortKey>('title');
+  const [scores, setScores] = useState<{ [quizId: string]: number }>({});
 
   useEffect(() => {
     const load = async () => {
@@ -36,6 +37,23 @@ export default function Quizzes() {
     };
     load();
   }, [courseId, setQuizzes]);
+
+  useEffect(() => {
+    if (!currentUser || isFaculty) {
+      return;
+    }
+    const loadScores = async () => {
+      const newScores: { [quizId: string]: number } = {};
+      for (const quiz of quizzes) {
+        const latest = await client.findLatestAttempt(quiz._id);
+        if (latest.attempt) {
+          newScores[quiz._id] = latest.attempt.score;
+        }
+      }
+      setScores(newScores);
+    };
+    loadScores();
+  }, [quizzes, currentUser, isFaculty]);
 
   const onAddQuiz = async () => {
     const created = await client.createQuizForCourse(courseId, emptyQuiz);
@@ -56,7 +74,11 @@ export default function Quizzes() {
     deleteQuiz(quizId);
   };
 
-  const sorted = [...quizzes].sort((a, b) =>
+  const visible = isFaculty
+    ? quizzes
+    : quizzes.filter((quiz) => quiz.published);
+
+  const sorted = [...visible].sort((a, b) =>
     a[sortBy].localeCompare(b[sortBy]),
   );
 
@@ -76,7 +98,7 @@ export default function Quizzes() {
         )}
       </div>
 
-      {quizzes.length === 0 ? (
+      {visible.length === 0 ? (
         <p id="wd-quizzes-empty" className="text-neutral-600">
           No quizzes yet.
           {isFaculty && ' Click the + Quiz button to add a quiz.'}
@@ -92,6 +114,7 @@ export default function Quizzes() {
               onTogglePublish={onTogglePublish}
               onDelete={onDeleteQuiz}
               onSort={setSortBy}
+              score={scores[quiz._id]}
             />
           ))}
         </ul>

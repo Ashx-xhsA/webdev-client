@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Quiz } from '../store/quizzesStore';
+import type { Answers, Quiz } from '../store/quizzesStore';
 const axiosWithCredentials = axios.create({ withCredentials: true });
 const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
 const COURSES_API = `${HTTP_SERVER}/api/courses`;
@@ -131,5 +131,23 @@ export const updateQuiz = async (quiz: Quiz) => {
 };
 export const deleteQuiz = async (quizId: string) => {
   const { data } = await axios.delete(`${QUIZZES_API}/${quizId}`);
+  return data;
+};
+
+export const submitAttempt = async (
+  quizId: string,
+  answers: Answers,
+  score: number,
+) => {
+  const { data } = await axiosWithCredentials.post(
+    `${QUIZZES_API}/${quizId}/attempts`,
+    { answers: answers, score: score },
+  );
+  return data;
+};
+export const findLatestAttempt = async (quizId: string) => {
+  const { data } = await axiosWithCredentials.get(
+    `${QUIZZES_API}/${quizId}/attempts/latest`,
+  );
   return data;
 };

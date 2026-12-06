@@ -27,6 +27,7 @@ export default function QuizItem({
   onTogglePublish,
   onDelete,
   onSort,
+  score,
 }: {
   cid: string;
   quiz: Quiz;
@@ -34,6 +35,7 @@ export default function QuizItem({
   onTogglePublish: (quiz: Quiz) => void;
   onDelete: (quizId: string) => void;
   onSort: (key: QuizSortKey) => void;
+  score?: number;
 }) {
   const status = availability(quiz);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -56,6 +58,14 @@ export default function QuizItem({
           {quizPoints(quiz)} pts
           {' | '}
           {quiz.questions.length} Questions
+          {score !== undefined && (
+            <>
+              {' | '}
+              <span className="font-semibold">
+                Score: {score} / {quizPoints(quiz)}
+              </span>
+            </>
+          )}
         </div>
       </div>
 

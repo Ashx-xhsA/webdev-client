@@ -52,6 +52,16 @@ export const quizPoints = (quiz: Quiz) =>
 
 export type Answers = { [questionId: string]: string };
 
+export type Attempt = {
+  _id: string;
+  quiz: string;
+  user: string;
+  answers: Answers;
+  score: number;
+  attemptNumber: number;
+  submittedAt: string;
+};
+
 export const isCorrect = (question: Question, answer: string | undefined) => {
   if (answer === undefined) {
     return false;

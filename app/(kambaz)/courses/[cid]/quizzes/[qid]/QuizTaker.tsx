@@ -7,18 +7,23 @@ import {
   isCorrect,
   quizPoints,
   type Answers,
+  type Attempt,
   type Quiz,
 } from '../../../../store/quizzesStore';
 
 export default function QuizTaker({
   quiz,
   onSubmit,
+  lastAttempt,
 }: {
   quiz: Quiz;
   onSubmit?: (answers: Answers, score: number) => void;
+  lastAttempt?: Attempt;
 }) {
-  const [answers, setAnswers] = useState<Answers>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [answers, setAnswers] = useState<Answers>(
+    lastAttempt ? lastAttempt.answers : {},
+  );
+  const [submitted, setSubmitted] = useState(lastAttempt ? true : false);
 
   const setAnswer = (questionId: string, value: string) => {
     setAnswers({ ...answers, [questionId]: value });
@@ -38,7 +43,8 @@ export default function QuizTaker({
           id="wd-quiz-score"
           className="mb-4 rounded border border-neutral-300 bg-neutral-50 p-3 text-lg font-semibold"
         >
-          Score: {gradeQuiz(quiz, answers)} / {quizPoints(quiz)}
+          Score: {lastAttempt ? lastAttempt.score : gradeQuiz(quiz, answers)} /{' '}
+          {quizPoints(quiz)}
         </div>
       )}
 

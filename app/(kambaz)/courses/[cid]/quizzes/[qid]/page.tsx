@@ -8,9 +8,12 @@ import {
   quizPoints,
   quizTypeLabels,
   useQuizzesStore,
+  type Attempt,
   type Quiz,
 } from '../../../../store/quizzesStore';
 import { useAccountContext } from '../../../../account/AccountContext';
+import QuizTaker from './QuizTaker';
+import { availability } from '../QuizItem';
 
 const yesNo = (value: boolean) => (value ? 'Yes' : 'No');
 
@@ -23,6 +26,8 @@ export default function QuizDetails() {
   const updateQuiz = useQuizzesStore((state) => state.updateQuiz);
   const { currentUser } = useAccountContext();
   const isFaculty = currentUser?.role === 'FACULTY';
+  const [lastAttempt, setLastAttempt] = useState<Attempt | null>(null);
+  const [attemptCount, setAttemptCount] = useState(0);
 
   useEffect(() => {
     const load = async () => {
@@ -39,6 +44,18 @@ export default function QuizDetails() {
     };
     load();
   }, [quizId, addQuiz, updateQuiz]);
+
+  useEffect(() => {
+    if (!currentUser || isFaculty) {
+      return;
+    }
+    const loadAttempt = async () => {
+      const latest = await client.findLatestAttempt(quizId);
+      setLastAttempt(latest.attempt);
+      setAttemptCount(latest.count);
+    };
+    loadAttempt();
+  }, [quizId, currentUser, isFaculty]);
 
   if (!quiz) {
     return <p className="text-neutral-600">Loading...</p>;
@@ -66,6 +83,11 @@ export default function QuizDetails() {
   ];
 
   const base = `/courses/${courseId}/quizzes/${quizId}`;
+  const allowedAttempts = quiz.multipleAttempts ? quiz.howManyAttempts : 1;
+  const canStart =
+    quiz.published &&
+    availability(quiz) === 'Available' &&
+    attemptCount < allowedAttempts;
 
   return (
     <div id="wd-quiz-details">
@@ -121,6 +143,45 @@ export default function QuizDetails() {
           >
             Edit
           </Link>
+        </div>
+      )}
+
+      {!isFaculty && (
+        <div id="wd-quiz-student" className="mt-4">
+          <p className="mb-3 text-sm">
+            Attempts used: {attemptCount} / {allowedAttempts}
+          </p>
+          {canStart ? (
+            <div className="mb-6 flex justify-center">
+              <Link
+                id="wd-quiz-start"
+                href={`${base}/take`}
+                className="rounded bg-red-600 px-4 py-2 text-sm text-white no-underline"
+              >
+                Start Quiz
+              </Link>
+            </div>
+          ) : (
+            <p className="mb-6 text-neutral-600">
+              {attemptCount >= allowedAttempts
+                ? 'You have no attempts left for this quiz.'
+                : 'This quiz is not available right now.'}
+            </p>
+          )}
+
+          {lastAttempt && (
+            <div id="wd-quiz-last-attempt">
+              <h3 className="mb-1 text-lg font-semibold">Last Attempt</h3>
+              <p className="mb-3 text-sm text-neutral-600">
+                Submitted {new Date(lastAttempt.submittedAt).toLocaleString()}
+              </p>
+              <QuizTaker
+                key={lastAttempt._id}
+                quiz={quiz}
+                lastAttempt={lastAttempt}
+              />
+            </div>
+          )}
         </div>
       )}
     </div>
