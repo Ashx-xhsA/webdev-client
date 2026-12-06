@@ -1,15 +1,18 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import { useParams, useRouter } from "next/navigation";
-import { FaPlus, FaSearch } from "react-icons/fa";
-import AssignmentItem from "./AssignmentItem";
-import * as client from "../../client";
-import { useAssignmentsStore } from "../../../store/assignmentsStore";
+import { useEffect } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { FaPlus, FaSearch } from 'react-icons/fa';
+import AssignmentItem from './AssignmentItem';
+import * as client from '../../client';
+import { useAssignmentsStore } from '../../../store/assignmentsStore';
+import { useAccountContext } from '../../../account/AccountContext';
 
 export default function Assignments() {
+  const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === 'FACULTY';
   const { cid } = useParams();
-  const courseId = typeof cid === "string" ? cid : "";
+  const courseId = typeof cid === 'string' ? cid : '';
   const router = useRouter();
   const assignments = useAssignmentsStore((state) => state.assignments);
   const setAssignments = useAssignmentsStore((state) => state.setAssignments);
@@ -43,35 +46,41 @@ export default function Assignments() {
             className="rounded border py-1.5 pr-3 pl-9 text-sm"
           />
         </div>
-        <div className="flex gap-2">
-          <button
-            id="wd-add-assignment-group"
-            type="button"
-            className="inline-flex items-center gap-1 rounded border px-3 py-1.5 text-sm"
-          >
-            <FaPlus /> Group
-          </button>
-          <button
-            id="wd-add-assignment"
-            type="button"
-            onClick={() => router.push(`/courses/${courseId}/assignments/new`)}
-            className="inline-flex items-center gap-1 rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-          >
-            <FaPlus /> Assignment
-          </button>
-        </div>
+        {isFaculty && (
+          <div className="flex gap-2">
+            <button
+              id="wd-add-assignment-group"
+              type="button"
+              className="inline-flex items-center gap-1 rounded border px-3 py-1.5 text-sm"
+            >
+              <FaPlus /> Group
+            </button>
+            <button
+              id="wd-add-assignment"
+              type="button"
+              onClick={() =>
+                router.push(`/courses/${courseId}/assignments/new`)
+              }
+              className="inline-flex items-center gap-1 rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+            >
+              <FaPlus /> Assignment
+            </button>
+          </div>
+        )}
       </div>
       <h3
         id="wd-assignments-title"
         className="mb-3 flex items-center justify-between rounded bg-neutral-200 p-3 text-lg"
       >
         <span>ASSIGNMENTS 40% of Total</span>
-        <button
-          type="button"
-          className="rounded border bg-white px-2 py-0.5 text-sm"
-        >
-          <FaPlus />
-        </button>
+        {isFaculty && (
+          <button
+            type="button"
+            className="rounded border bg-white px-2 py-0.5 text-sm"
+          >
+            <FaPlus />
+          </button>
+        )}
       </h3>
       <ul id="wd-assignment-list" className="m-0 list-none p-0">
         {assignments.map((assignment) => (

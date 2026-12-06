@@ -1,19 +1,20 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-import * as client from "../../../client";
+import { useEffect, useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import * as client from '../../../client';
 import {
   emptyAssignment,
   useAssignmentsStore,
   type Assignment,
-} from "../../../../store/assignmentsStore";
+} from '../../../../store/assignmentsStore';
+import { useAccountContext } from '../../../../account/AccountContext';
 
 export default function AssignmentEditor() {
   const { cid, aid } = useParams();
-  const courseId = typeof cid === "string" ? cid : "";
-  const assignmentId = typeof aid === "string" ? aid : "";
-  const isNew = assignmentId === "new";
+  const courseId = typeof cid === 'string' ? cid : '';
+  const assignmentId = typeof aid === 'string' ? aid : '';
+  const isNew = assignmentId === 'new';
   const existing = useAssignmentsStore((state) =>
     state.assignments.find((a) => a._id === assignmentId),
   );
@@ -23,10 +24,12 @@ export default function AssignmentEditor() {
     (state) => state.updateAssignment,
   );
   const router = useRouter();
-  const [assignment, setAssignment] = useState<Omit<Assignment, "_id">>(
+  const [assignment, setAssignment] = useState<Omit<Assignment, '_id'>>(
     existing ?? { ...emptyAssignment, course: courseId },
   );
   const listUrl = `/courses/${courseId}/assignments`;
+  const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === 'FACULTY';
 
   // After a refresh the store is empty, so fetch this course's assignments.
   useEffect(() => {
@@ -84,7 +87,7 @@ export default function AssignmentEditor() {
           className="w-full rounded border border-neutral-300 px-3 py-1.5"
         />
         <div id="wd-assignment-id" className="mt-1 text-sm text-neutral-500">
-          Assignment id: {isNew ? "(new)" : assignmentId}
+          Assignment id: {isNew ? '(new)' : assignmentId}
         </div>
       </div>
       <div className="mb-3">
@@ -235,7 +238,7 @@ export default function AssignmentEditor() {
               <input
                 type="date"
                 id="wd-available-until"
-                value={assignment.until ?? ""}
+                value={assignment.until ?? ''}
                 onChange={(e) =>
                   setAssignment({ ...assignment, until: e.target.value })
                 }
@@ -264,13 +267,14 @@ export default function AssignmentEditor() {
         >
           Cancel
         </button>
+
         <button
           type="button"
-          onClick={save}
+          onClick={isFaculty ? save : undefined}
           id="wd-save"
           className="rounded border bg-red-600 px-3 py-1.5 text-sm text-white"
         >
-          Save
+          {isFaculty ? 'Save' : 'Not allowed to save (not faculty)'}
         </button>
       </div>
     </div>

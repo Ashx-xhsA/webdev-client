@@ -1,8 +1,9 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { FaPlus } from "react-icons/fa";
-import ModuleEditor from "./ModuleEditor";
+import { useState } from 'react';
+import { FaPlus } from 'react-icons/fa';
+import ModuleEditor from './ModuleEditor';
+import { useAccountContext } from '../../../account/AccountContext';
 
 export default function ModulesControls({
   moduleName,
@@ -16,8 +17,16 @@ export default function ModulesControls({
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+  const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === 'FACULTY';
+  if (!isFaculty) {
+    return null;
+  }
   return (
-    <div id="wd-modules-controls" className="mb-3 flex flex-wrap items-center gap-2">
+    <div
+      id="wd-modules-controls"
+      className="mb-3 flex flex-wrap items-center gap-2"
+    >
       <button
         type="button"
         className="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm"
