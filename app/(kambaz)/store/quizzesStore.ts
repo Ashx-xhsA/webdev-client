@@ -38,7 +38,13 @@ export type Quiz = {
 
 export const emptyQuiz = { title: 'New Quiz' };
 
-// Fields the Quiz List can be sorted by (name = title)
+export const quizTypeLabels: Record<Quiz['quizType'], string> = {
+  gradedQuiz: 'Graded Quiz',
+  practiceQuiz: 'Practice Quiz',
+  gradedSurvey: 'Graded Survey',
+  ungradedSurvey: 'Ungraded Survey',
+};
+
 export type QuizSortKey = 'title' | 'dueDate' | 'availableDate';
 
 export const quizPoints = (quiz: Quiz) =>

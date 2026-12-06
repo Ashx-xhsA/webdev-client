@@ -24,7 +24,6 @@ export default function Quizzes() {
   const deleteQuiz = useQuizzesStore((state) => state.deleteQuiz);
   const { currentUser } = useAccountContext();
   const isFaculty = currentUser?.role === 'FACULTY';
-  // how the whole list is sorted; changed from any quiz's context menu
   const [sortBy, setSortBy] = useState<QuizSortKey>('title');
 
   useEffect(() => {

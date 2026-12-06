@@ -36,7 +36,6 @@ export default function QuizItem({
   onSort: (key: QuizSortKey) => void;
 }) {
   const status = availability(quiz);
-  // each quiz's menu opens and closes on its own
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
