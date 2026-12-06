@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import * as client from '../../../../client';
 import { useQuizzesStore, type Quiz } from '../../../../../store/quizzesStore';
 import { useAccountContext } from '../../../../../account/AccountContext';
@@ -17,7 +17,8 @@ export default function QuizEditor() {
   const { currentUser } = useAccountContext();
   const isFaculty = currentUser?.role === 'FACULTY';
   const [draft, setDraft] = useState<Quiz | null>(null);
-  const [tab, setTab] = useState('details');
+  const searchParams = useSearchParams();
+  const [tab, setTab] = useState(searchParams.get('tab') || 'details');
 
   const listUrl = `/courses/${courseId}/quizzes`;
   const detailsUrl = `${listUrl}/${quizId}`;

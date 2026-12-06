@@ -50,6 +50,35 @@ export type QuizSortKey = 'title' | 'dueDate' | 'availableDate';
 export const quizPoints = (quiz: Quiz) =>
   quiz.questions.reduce((sum, q) => sum + (q.points || 0), 0);
 
+export type Answers = { [questionId: string]: string };
+
+export const isCorrect = (question: Question, answer: string | undefined) => {
+  if (answer === undefined) {
+    return false;
+  }
+  if (question.type === 'MULTIPLE_CHOICE') {
+    const choice = question.choices[Number(answer)];
+    return choice !== undefined && choice.correct;
+  }
+  if (question.type === 'TRUE_FALSE') {
+    return answer === String(question.correctAnswer);
+  }
+  const typed = answer.trim().toLowerCase();
+  return question.possibleAnswers.some(
+    (possible) => possible.trim().toLowerCase() === typed,
+  );
+};
+
+export const gradeQuiz = (quiz: Quiz, answers: Answers) => {
+  let score = 0;
+  for (const question of quiz.questions) {
+    if (isCorrect(question, answers[question._id])) {
+      score = score + question.points;
+    }
+  }
+  return score;
+};
+
 type QuizzesStore = {
   quizzes: Quiz[];
   setQuizzes: (quizzes: Quiz[]) => void;
