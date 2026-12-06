@@ -73,37 +73,6 @@ export default function TOC() {
           Node Server (Render)
         </a>
       </li>
-      <li>CS5610-02 Final Project: Kambaz Quizzes</li>
-      <li>
-        <a
-          href="https://github.com/Ashx-xhsA/webdev-client/tree/project"
-          id="wd-project-client-repo"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Final Project Client Repo
-        </a>
-      </li>
-      <li>
-        <a
-          href="https://github.com/Ashx-xhsA/webdev-server/tree/project"
-          id="wd-project-server-repo"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Final Project Server Repo
-        </a>
-      </li>
-      <li>
-        <a
-          href="https://kambaz.dev/2026/fall/webdev/project/checklist"
-          id="wd-project-rubric"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Final Project Rubric
-        </a>
-      </li>
     </ul>
   );
 }

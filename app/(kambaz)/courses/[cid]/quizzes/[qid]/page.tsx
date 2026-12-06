@@ -61,27 +61,6 @@ export default function QuizDetails() {
     return <p className="text-neutral-600">Loading...</p>;
   }
 
-  const rows: [string, string | number][] = [
-    ['Quiz Type', quizTypeLabels[quiz.quizType]],
-    ['Points', quizPoints(quiz)],
-    ['Assignment Group', quiz.assignmentType],
-    ['Shuffle Answers', yesNo(quiz.shuffleAnswers)],
-    ['Time Limit', `${quiz.timeLimit} Minutes`],
-    ['Multiple Attempts', yesNo(quiz.multipleAttempts)],
-    ['How Many Attempts', quiz.howManyAttempts],
-    ['Show Correct Answers', yesNo(quiz.showCorrectAnswers)],
-    ['Access Code', quiz.accessCode || '-'],
-    ['One Question at a Time', yesNo(quiz.oneQuestionAtATime)],
-    ['Webcam Required', yesNo(quiz.webCamRequired)],
-    ['Lock Questions After Answering', yesNo(quiz.lockQuestionsAfterAnswering)],
-  ];
-
-  const dates: [string, string][] = [
-    ['Due', quiz.dueDate],
-    ['Available from', quiz.availableDate],
-    ['Until', quiz.untilDate],
-  ];
-
   const base = `/courses/${courseId}/quizzes/${quizId}`;
   const allowedAttempts = quiz.multipleAttempts ? quiz.howManyAttempts : 1;
   const canStart =
@@ -96,12 +75,54 @@ export default function QuizDetails() {
       {isFaculty && (
         <table className="mb-6 text-sm">
           <tbody>
-            {rows.map(([label, value]) => (
-              <tr key={label}>
-                <td className="py-1 pr-4 text-right font-semibold">{label}</td>
-                <td className="py-1">{value}</td>
-              </tr>
-            ))}
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Quiz Type</td>
+              <td className="py-1">{quizTypeLabels[quiz.quizType]}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Points</td>
+              <td className="py-1">{quizPoints(quiz)}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Assignment Group</td>
+              <td className="py-1">{quiz.assignmentType}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Shuffle Answers</td>
+              <td className="py-1">{yesNo(quiz.shuffleAnswers)}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Time Limit</td>
+              <td className="py-1">{quiz.timeLimit} Minutes</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Multiple Attempts</td>
+              <td className="py-1">{yesNo(quiz.multipleAttempts)}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">How Many Attempts</td>
+              <td className="py-1">{quiz.howManyAttempts}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Show Correct Answers</td>
+              <td className="py-1">{yesNo(quiz.showCorrectAnswers)}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Access Code</td>
+              <td className="py-1">{quiz.accessCode || '-'}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">One Question at a Time</td>
+              <td className="py-1">{yesNo(quiz.oneQuestionAtATime)}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Webcam Required</td>
+              <td className="py-1">{yesNo(quiz.webCamRequired)}</td>
+            </tr>
+            <tr>
+              <td className="py-1 pr-4 text-right font-semibold">Lock Questions After Answering</td>
+              <td className="py-1">{yesNo(quiz.lockQuestionsAfterAnswering)}</td>
+            </tr>
           </tbody>
         </table>
       )}
@@ -109,20 +130,16 @@ export default function QuizDetails() {
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="border-b border-neutral-300">
-            {dates.map(([label]) => (
-              <th key={label} className="py-2 text-left font-semibold">
-                {label}
-              </th>
-            ))}
+            <th className="py-2 text-left font-semibold">Due</th>
+            <th className="py-2 text-left font-semibold">Available from</th>
+            <th className="py-2 text-left font-semibold">Until</th>
           </tr>
         </thead>
         <tbody>
           <tr className="border-b border-neutral-300">
-            {dates.map(([label, value]) => (
-              <td key={label} className="py-2">
-                {value || '-'}
-              </td>
-            ))}
+            <td className="py-2">{quiz.dueDate || '-'}</td>
+            <td className="py-2">{quiz.availableDate || '-'}</td>
+            <td className="py-2">{quiz.untilDate || '-'}</td>
           </tr>
         </tbody>
       </table>
