@@ -86,9 +86,6 @@ export default function AssignmentEditor() {
           }
           className="w-full rounded border border-neutral-300 px-3 py-1.5"
         />
-        <div id="wd-assignment-id" className="mt-1 text-sm text-neutral-500">
-          Assignment id: {isNew ? '(new)' : assignmentId}
-        </div>
       </div>
       <div className="mb-3">
         <label htmlFor="wd-description" className="mb-1 block font-medium">

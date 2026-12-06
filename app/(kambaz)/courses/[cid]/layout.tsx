@@ -73,9 +73,6 @@ export default function CoursesLayout({
           title="Toggle course navigation"
         />
         <Breadcrumb course={course} />
-        <span className="ms-2 text-base text-neutral-500">
-          ({course?._id})
-        </span>
       </h2>
       <hr className="my-3" />
       <div className="flex gap-4">
